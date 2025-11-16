@@ -1,0 +1,172 @@
+:root {
+  --bg: #07090c;
+  --bg2: #0e1320;
+  --fg: #fdfdfd;
+  --accent: #7df9ff; /* electric cyan */
+  --accent2: #ffd54a; /* impact gold */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+html, body, #__next { margin: 0; padding: 0; }
+
+body {
+  background: radial-gradient(1200px 800px at 50% 60%, #0f1629 0%, var(--bg) 60%, #000 100%);
+  color: var(--fg);
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.centerpiece {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.title {
+  font-size: clamp(40px, 9vw, 140px);
+  letter-spacing: 0.06em;
+  line-height: 0.95;
+  margin: 8px 0 0 0;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow:
+    0 2px 0 #000,
+    0 4px 0 #000,
+    0 0 12px rgba(125, 249, 255, 0.6),
+    0 0 28px rgba(125, 249, 255, 0.35),
+    0 0 48px rgba(255, 213, 74, 0.25);
+}
+
+.subtitle {
+  font-size: clamp(14px, 2.2vw, 22px);
+  opacity: 0.9;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+}
+
+.footer {
+  position: absolute;
+  bottom: 14px;
+  left: 0; right: 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+}
+
+/* Film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  z-index: 2;
+}
+
+/* Speed lines overlay */
+.speed-lines {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.7;
+}
+
+/* Impact flash */
+.impact-flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(60% 60% at 50% 50%, rgba(255,255,255,0.9), rgba(255,255,255,0.35), rgba(255,255,255,0));
+  opacity: 0;
+  transition: opacity 80ms ease-out;
+  z-index: 6;
+  pointer-events: none;
+}
+.impact-flash.show { opacity: 0.95; }
+
+/* Energy aura and fighter */
+.aura {
+  position: relative;
+  width: clamp(180px, 28vw, 340px);
+  height: clamp(180px, 28vw, 340px);
+  transform: scale(var(--aura-scale, 1));
+  filter: drop-shadow(0 0 20px rgba(125,249,255,0.6)) drop-shadow(0 0 32px rgba(255,213,74,0.2));
+}
+
+.aura::before, .aura::after {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+/* Outer turbulent aura */
+.aura::before {
+  background:
+    radial-gradient(60% 60% at 50% 40%, rgba(125,249,255,0.25), rgba(125,249,255,0) 60%),
+    conic-gradient(from 0deg, hsla(var(--aura-hue, 190), 100%, 65%, 0.35), transparent 10%, hsla(var(--aura-hue, 190), 100%, 55%, 0.25) 20%, transparent 40%, hsla(var(--aura-hue, 190), 100%, 65%, 0.35) 60%, transparent 80%, hsla(var(--aura-hue, 190), 100%, 55%, 0.25));
+  filter: blur(18px) saturate(120%);
+  animation: swirl 6s linear infinite;
+}
+
+/* Inner glow ring */
+.aura::after {
+  inset: -2%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.65), rgba(125,249,255,0.18) 45%, rgba(0,0,0,0) 70%);
+  filter: blur(10px);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.fighter {
+  position: absolute;
+  inset: 15% 22% 10% 22%;
+  background: linear-gradient(180deg, #101521, #07090c 60%, #000);
+  clip-path: polygon(
+    50% 0%, /* head */
+    60% 8%, 65% 18%, /* hair spikes */
+    58% 20%, 66% 28%, 58% 32%, 68% 40%,
+    62% 42%, 55% 46%, /* shoulders */
+    70% 62%, 58% 64%, /* right arm */
+    60% 85%, 50% 100%, /* lower */
+    40% 85%, 42% 64%, /* left leg/arm */
+    30% 62%, 45% 46%, 38% 42%, 32% 40%, 42% 32%, 34% 28%, 42% 20%, 35% 18%, 40% 8%
+  );
+  filter: drop-shadow(0 0 4px rgba(0,0,0,0.8)) drop-shadow(0 8px 0 #000);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(0.98); opacity: 0.85; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+@keyframes swirl {
+  to { transform: rotate(360deg); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .film-grain { display: none; }
+  .speed-lines { opacity: 0.3; }
+  .impact-flash { display: none; }
+  .aura::before, .aura::after { animation: none; }
+}
